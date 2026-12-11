@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section" aria-labelledby="hero-title">
+  <div class="hero-inner page-container">
+    <div class="hero-copy">
+      <p class="eyebrow">Construção, reforma e manutenção</p>
+      <h1 id="hero-title">A sua próxima obra começa com a conexão certa.</h1>
+      <p class="hero-description">
+        Encontre profissionais autônomos e empresas para serviços de construção,
+        instalações, acabamentos e manutenção.
+      </p>
+      <form class="search-form" action="{{ url_for('search.results') }}"
+            method="get">
+        <div class="search-fields">
+          <label class="search-field">
+            <span>Qual serviço você precisa?</span>
+            <input type="search" name="q" minlength="2" maxlength="100"
+                   placeholder="Ex.: pintura, elétrica, reforma"
+                   autocomplete="off" required>
+          </label>
+          <span class="field-divider" aria-hidden="true"></span>
+          <label class="search-field search-location">
+            <span>Onde?</span>
+            <input type="text" name="localizacao" maxlength="80"
+                   placeholder="Cidade ou região"
+                   autocomplete="address-level2">
+          </label>
+          <button class="button button-primary search-button" type="submit">
+            Pesquisar
+          </button>
+        </div>
+        <p class="search-note">
+          A pesquisa está preparada; a exibição de resultados depende da futura
+          integração do catálogo.
+        </p>
+      </form>
+      <div class="hero-shortcuts" aria-label="Explorar por tipo">
+        <span>Explore:</span>
+        <a href="{{ url_for('search.results', tipo='profissional') }}">
+          profissionais
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ url_for('search.results', tipo='empresa') }}">empresas</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="blueprint-panel">
+        <div class="blueprint-heading">
+          <span>REFERÊNCIA VISUAL</span>
+          <span class="blueprint-index">ESQUEMA</span>
+        </div>
+        <div class="blueprint-drawing">
+          <span class="plan-wall plan-wall-top"></span>
+          <span class="plan-wall plan-wall-left"></span>
+          <span class="plan-wall plan-wall-middle"></span>
+          <span class="plan-wall plan-wall-right"></span>
+          <span class="plan-wall plan-wall-bottom"></span>
+          <span class="plan-door plan-door-one"></span>
+          <span class="plan-door plan-door-two"></span>
+          <span class="plan-window plan-window-one"></span>
+          <span class="plan-window plan-window-two"></span>
+          <span class="plan-dimension plan-dimension-top">REFERÊNCIA</span>
+          <span class="plan-dimension plan-dimension-side">ESQUEMA</span>
+          <span class="plan-room-label plan-room-one">ÁREA A</span>
+          <span class="plan-room-label plan-room-two">ÁREA B</span>
+        </div>
+        <div class="blueprint-footer">
+          <span>COMPOSIÇÃO GRÁFICA</span>
+          <span>SEM ESCALA</span>
+        </div>
+      </div>
+      <span class="visual-caption">Composição inspirada em plantas técnicas</span>
+    </div>
+  </div>
+</section>
+
+<section class="connection-strip page-container" aria-label="Recursos da plataforma">
+  <div class="connection-item">
+    <span class="connection-icon" aria-hidden="true">01</span>
+    <span>
+      <strong>Busque com clareza</strong>
+      <small>Encontre especialidades para cada etapa do seu projeto.</small>
+    </span>
+  </div>
+  <div class="connection-item">
+    <span class="connection-icon" aria-hidden="true">02</span>
+    <span>
+      <strong>Compare possibilidades</strong>
+      <small>Explore profissionais aut&ocirc;nomos e empresas por regi&atilde;o.</small>
+    </span>
+  </div>
+  <div class="connection-item">
+    <span class="connection-icon" aria-hidden="true">03</span>
+    <span>
+      <strong>Construa conex&otilde;es</strong>
+      <small>Uma jornada pensada para aproximar quem precisa de quem realiza.</small>
+    </span>
+  </div>
+</section>
+
+<section class="section page-container" id="categorias"
+         aria-labelledby="categories-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Encontre por especialidade</p>
+      <h2 id="categories-title">O que seu projeto precisa?</h2>
+    </div>
+    <p>Escolha uma categoria para iniciar sua busca.</p>
+  </div>
+  <div class="category-grid">
+    {% for slug, title, description in categories %}
+    <a class="category-card"
+       href="{{ url_for('search.results', categoria=slug) }}">
+      <span class="category-mark" aria-hidden="true">{{ loop.index }}</span>
+      <span class="category-card-copy">
+        <strong>{{ title }}</strong>
+        <span>{{ description }}</span>
+      </span>
+      <span class="category-arrow" aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="audience-section page-container" aria-labelledby="audience-title">
+  <div class="audience-heading">
+    <p class="eyebrow">Conex&otilde;es que fazem sentido</p>
+    <h2 id="audience-title">Cada projeto tem um ponto de partida.</h2>
+    <p>
+      Seja para encontrar ajuda ou apresentar seu trabalho, a plataforma foi
+      pensada para deixar o pr&oacute;ximo passo mais simples.
+    </p>
+  </div>
+  <div class="audience-grid">
+    <article class="audience-card audience-card-client">
+      <span class="audience-label">Para clientes</span>
+      <h3>Encontre quem pode realizar.</h3>
+      <p>Comece pela necessidade do seu projeto e explore as categorias dispon&iacute;veis.</p>
+      <a class="text-link" href="{{ url_for('search.results', tipo='todos') }}">
+        Explorar servi&ccedil;os <span aria-hidden="true">&rarr;</span>
+      </a>
+    </article>
+    <article class="audience-card audience-card-provider">
+      <span class="audience-label">Para profissionais e empresas</span>
+      <h3>Mostre o que voc&ecirc; faz.</h3>
+      <p>Em breve, voc&ecirc; poder&aacute; apresentar suas especialidades e ampliar seu alcance.</p>
+      <span class="text-link text-link-disabled" aria-disabled="true">
+        Cadastro em prepara&ccedil;&atilde;o
+      </span>
+    </article>
+  </div>
+</section>
+
+<section class="how-section" id="como-funciona"
+         aria-labelledby="how-title">
+  <div class="page-container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Uma experiência direta</p>
+        <h2 id="how-title">Como vai funcionar</h2>
+      </div>
+      <p>Uma jornada simples para aproximar projetos e quem realiza.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card">
+        <span class="step-number">01</span>
+        <h3>Informe o que precisa</h3>
+        <p>Você poderá pesquisar por serviço e indicar a cidade ou região do projeto.</p>
+      </article>
+      <article class="how-card">
+        <span class="step-number">02</span>
+        <h3>Explore as opções</h3>
+        <p>
+          Você poderá consultar perfis de profissionais e empresas quando o
+          catálogo estiver disponível.
+        </p>
+      </article>
+      <article class="how-card">
+        <span class="step-number">03</span>
+        <h3>Converse e combine</h3>
+        <p>
+          Quando os contatos forem habilitados, você poderá alinhar os detalhes
+          com o prestador escolhido.
+        </p>
+      </article>
+    </div>
+    <p class="availability-note">
+      A busca ainda não apresenta resultados: o catálogo e os contatos serão
+      habilitados em etapas futuras. Nenhum perfil é simulado nesta página.
+    </p>
+  </div>
+</section>
+
+<section class="provider-section page-container"
+         aria-labelledby="provider-title">
+  <div class="provider-panel">
+    <div>
+      <p class="eyebrow">Para quem transforma projetos em realidade</p>
+      <h2 id="provider-title">É profissional ou representa uma empresa?</h2>
+      <p>
+        A Zenvix Connect está sendo preparada para aproximar clientes de
+        profissionais autônomos e empresas de construção, reformas e manutenção.
+        O objetivo é dar visibilidade aos serviços e facilitar novas conexões.
+      </p>
+    </div>
+    <div class="provider-action">
+      <span class="button button-disabled" aria-disabled="true">
+        Cadastro disponível em breve
+      </span>
+      <small>O cadastro ainda não está habilitado.</small>
+    </div>
+  </div>
+</section>
+{% endblock %}

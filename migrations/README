@@ -1,0 +1,3 @@
+This directory is reserved for Flask-Migrate revisions.
+
+No application tables or revisions are generated in the foundation stage.

@@ -1,0 +1,1 @@
+"""Configuracao dos testes automatizados."""

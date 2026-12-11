@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Busca | Zenvix Connect{% endblock %}
+{% block description %}Pesquise serviços por especialidade e localização na Zenvix Connect.{% endblock %}
+
+{% block content %}
+<section class="results-section page-container" aria-labelledby="results-title">
+  <p class="eyebrow">Busca Zenvix Connect</p>
+  <h1 id="results-title">Encontre por serviço e localização</h1>
+  <form class="search-form results-search-form"
+        action="{{ url_for('search.results') }}" method="get">
+    <div class="search-fields">
+      <label class="search-field">
+        <span>Serviço ou especialidade</span>
+        <input type="search" name="q" minlength="2" maxlength="100"
+               value="{{ query }}" placeholder="Ex.: pintura, elétrica, reforma"
+               required>
+      </label>
+      <span class="field-divider" aria-hidden="true"></span>
+      <label class="search-field search-location">
+        <span>Cidade ou região</span>
+        <input type="text" name="localizacao" maxlength="80"
+               value="{{ location }}" placeholder="Opcional">
+      </label>
+      <label class="visually-hidden" for="search-type">Tipo de resultado</label>
+      <select id="search-type" name="tipo">
+        <option value="todos" {% if search_type == "todos" %}selected{% endif %}>
+          Todos
+        </option>
+        <option value="profissional"
+                {% if search_type == "profissional" %}selected{% endif %}>
+          Profissionais
+        </option>
+        <option value="empresa" {% if search_type == "empresa" %}selected{% endif %}>
+          Empresas
+        </option>
+      </select>
+      {% if category %}
+      <input type="hidden" name="categoria" value="{{ category }}">
+      {% endif %}
+      <button class="button button-primary search-button" type="submit">
+        Atualizar busca
+      </button>
+    </div>
+  </form>
+
+  {% if error %}
+  <div class="search-feedback search-error" role="alert">{{ error }}</div>
+  {% elif query or category %}
+  <div class="results-summary">
+    <div>
+      <h2>
+        {% if category and category in categories %}
+          {{ categories[category] }}
+        {% else %}
+          {{ query }}
+        {% endif %}
+      </h2>
+      <p>
+        {{ search_type_label }}
+        {% if location %} · {{ location }}{% endif %}
+      </p>
+    </div>
+    <span class="results-count">Catálogo indisponível</span>
+  </div>
+  <div class="empty-state" role="status">
+    <span class="empty-state-mark" aria-hidden="true">Z</span>
+    <h2>A busca está pronta. O catálogo ainda não.</h2>
+    <p>
+      Ainda não há conexão com o catálogo de profissionais e empresas.
+      Nenhum resultado será inventado ou exibido como real.
+    </p>
+    <a class="text-link" href="{{ url_for('core.index') }}#categorias">
+      Voltar às categorias
+    </a>
+  </div>
+  {% else %}
+  <div class="empty-state" role="status">
+    <span class="empty-state-mark" aria-hidden="true">Z</span>
+    <h2>O que você está procurando?</h2>
+    <p>
+      Informe um serviço ou escolha uma categoria na página inicial para
+      preparar sua busca. O catálogo ainda não está conectado.
+    </p>
+    <a class="text-link" href="{{ url_for('core.index') }}#categorias">
+      Ver categorias
+    </a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

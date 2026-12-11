@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102c50">
+    <title>{% block title %}Zenvix Connect | Serviços para sua obra{% endblock %}</title>
+    <meta name="description"
+          content="{% block description %}Conecte-se a profissionais e empresas de construção, reformas, instalações e manutenção.{% endblock %}">
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='images/brand/favicon.png') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/base.css') }}">
+  </head>
+  <body class="site-shell">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="{{ url_for('core.index') }}"
+           aria-label="Zenvix Connect — início">
+          <img class="brand-logo"
+               src="{{ url_for('static', filename='images/brand/logo.png') }}"
+               alt="Zenvix Connect">
+        </a>
+        <nav class="primary-nav" aria-label="Navegação principal">
+          <a href="{{ url_for('core.index') }}">Início</a>
+          <a href="{{ url_for('search.results', tipo='profissional') }}">
+            Encontrar profissionais
+          </a>
+          <a href="{{ url_for('search.results', tipo='empresa') }}">
+            Encontrar empresas
+          </a>
+          <a href="{{ url_for('core.index') }}#como-funciona">Como funciona</a>
+        </nav>
+        <div class="account-nav" aria-label="Acesso à conta">
+          <span class="account-pending" aria-disabled="true"
+                title="Autenticação será disponibilizada em etapa futura">
+            Entrar <small>em breve</small>
+          </span>
+          <span class="account-pending account-pending-primary"
+                aria-disabled="true"
+                title="Cadastro será disponibilizado em etapa futura">
+            Quero participar <small>em breve</small>
+          </span>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo" class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="{{ url_for('core.index') }}" aria-label="Zenvix Connect — início">
+            <img src="{{ url_for('static', filename='images/brand/logo.png') }}"
+                 alt="Zenvix Connect">
+          </a>
+          <p>Conexões para construir, reformar e cuidar.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h2>Explorar</h2>
+            <a href="{{ url_for('search.results', tipo='profissional') }}">
+              Profissionais
+            </a>
+            <a href="{{ url_for('search.results', tipo='empresa') }}">Empresas</a>
+            <a href="{{ url_for('core.index') }}#como-funciona">Como funciona</a>
+          </div>
+          <div>
+            <h2>Informações</h2>
+            <span class="footer-pending">Suporte: indisponível nesta etapa</span>
+            <span class="footer-pending">Termos e privacidade: em preparação</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Zenvix Connect</span>
+          <span>Plataforma em desenvolvimento</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
