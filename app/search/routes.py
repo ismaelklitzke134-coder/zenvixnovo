@@ -37,7 +37,7 @@ def results():
         error = "A localização deve ter no máximo 80 caracteres."
     elif query and len(query) < 2:
         error = "Digite pelo menos 2 caracteres para o serviço."
-    if category and not query:
+    if category and category in CATEGORIES and not query:
         query = CATEGORIES[category]
 
     return (

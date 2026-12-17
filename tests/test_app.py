@@ -409,6 +409,18 @@ def test_search_rejects_invalid_input():
     assert client.get("/buscar?q=pintura&localizacao=" + "a" * 81).status_code == 400
 
 
+def test_search_rejects_invalid_category_without_query():
+    app = create_app("testing")
+    client = app.test_client()
+
+    assert client.get("/buscar?categoria=invalida").status_code == 400
+    assert client.get("/buscar?categoria=invalida&q=").status_code == 400
+    assert (
+        client.get("/buscar?categoria=invalida&tipo=desconhecido").status_code
+        == 400
+    )
+
+
 def test_brand_assets_are_served():
     app = create_app("testing")
     client = app.test_client()
